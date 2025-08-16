@@ -38,29 +38,7 @@ public class Aluguel {
      * @return o valor do aluguel
     */
     public double calcularValor() {
-        double valor = 0.0;
-        
-        switch (fita.getCodigoDePreco()) {
-            case Fita.NORMAL:
-                valor = 2.0;
-                if (diasAlugada > 2) {
-                    valor += (diasAlugada - 2) * 1.5;
-                }
-                break;
-                
-            case Fita.LANCAMENTO:
-                valor = diasAlugada * 3.0;
-                break;
-                
-            case Fita.INFANTIL:
-                valor = 1.5;
-                if (diasAlugada > 3) {
-                    valor += (diasAlugada - 3) * 1.5;
-                }
-                break;
-        }
-        
-        return valor;
+        return fita.calcularPreco(diasAlugada);
     }
         
     private void validarFita(Fita fita) {

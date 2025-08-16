@@ -1,5 +1,7 @@
 package com.locadora;
 
+import com.locadora.preco.*;
+
 public class Fita {
     
     public static final int NORMAL = 0;
@@ -8,6 +10,7 @@ public class Fita {
     
     private final String titulo;
     private int codigoDePreco;
+    private CalculadoraPreco calculadoraPreco;
     
     /**
      * @param titulo 
@@ -21,6 +24,7 @@ public class Fita {
         
         this.titulo = titulo;
         this.codigoDePreco = codigoDePreco;
+        this.calculadoraPreco = criarCalculadora(codigoDePreco);
     }
     
     /**  
@@ -44,6 +48,28 @@ public class Fita {
     public void setCodigoDePreco(int codigoDePreco) {
         validarCodigoDePreco(codigoDePreco);
         this.codigoDePreco = codigoDePreco;
+        this.calculadoraPreco = criarCalculadora(codigoDePreco);
+    }
+    
+    /**
+     * @param diasAlugada 
+     * @return valor do aluguel
+    */
+    public double calcularPreco(int diasAlugada) {
+        return calculadoraPreco.calcular(diasAlugada);
+    }
+    
+    /**
+     * @param codigo
+     * @return calculadora de preço correspondente
+     */
+    private CalculadoraPreco criarCalculadora(int codigo) {
+        return switch (codigo) {
+            case NORMAL -> new PrecoNormal();
+            case LANCAMENTO -> new PrecoLancamento();
+            case INFANTIL -> new PrecoInfantil();
+            default -> throw new IllegalArgumentException("Código de preço inválido: " + codigo);
+        };
     }
     
     private void validarTitulo(String titulo) {

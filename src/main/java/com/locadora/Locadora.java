@@ -1,4 +1,3 @@
-
 package com.locadora;
 
 import java.util.ArrayList;
@@ -69,52 +68,13 @@ public class Locadora {
     }
     
     /**
-     * Testes
-    */
-    private void executarExemplo() {
-        System.out.println("=== SISTEMA DE LOCADORA DE VÍDEOS ===\n");
-        
-        // Algumas fitas
-        Fita fita1 = new Fita("K-POP Demons Hunters", Fita.INFANTIL);
-        Fita fita2 = new Fita("Fantastic Four", Fita.LANCAMENTO);
-        Fita fita3 = new Fita("Casablanca", Fita.NORMAL);
-        
-        // Alguns clientes
-        Cliente cliente1 = new Cliente("Jones");
-        Cliente cliente2 = new Cliente("Maria");
-
-        // Alguns alugueis
-        cliente1.adicionaAluguel(new Aluguel(fita1, 3));
-        cliente1.adicionaAluguel(new Aluguel(fita2, 2));
-        
-        cliente2.adicionaAluguel(new Aluguel(fita3, 5));
-        cliente2.adicionaAluguel(new Aluguel(fita1, 1));
-        
-        // Adicionando clientes
-        adicionarCliente(cliente1);
-        adicionarCliente(cliente2);
-        
-        // Exibindo extratos
-        System.out.println(cliente1.extrato());
-        System.out.println("\n" + "=".repeat(50) + "\n");
-        System.out.println(cliente2.extrato());
-        System.out.println("\n" + "=".repeat(50) + "\n");
-        
-        // Relatorio geral
-        System.out.println(gerarRelatorioGeral());
-    }
-    
-    /**
      * Método principal da aplicação.
-     * @param args 
+     * Sistema básico sem exemplos - exemplos movidos para testes.
+     * @param args argumentos da linha de comando
     */
     public static void main(String[] args) {
-        try {
-            Locadora locadora = new Locadora();
-            locadora.executarExemplo();
-        } catch (Exception e) {
-            System.err.println("Erro na execução do sistema: " + e.getMessage());
-            e.printStackTrace();
-        }
+        System.out.println("=== SISTEMA DE LOCADORA DE VÍDEOS ===");
+        System.out.println("Sistema inicializado com sucesso!");
+        System.out.println("Para ver exemplos e demonstrações, execute os testes em src/test/");
     }
 }

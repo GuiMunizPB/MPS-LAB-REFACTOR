@@ -3,11 +3,15 @@ package com.locadora;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import com.locadora.formatacao.*;
+import com.locadora.pontuacao.*;
 
 public class Cliente {
     
     private final String nome;
     private final List<Aluguel> alugueis;
+    private ExtratoFormatter extratoFormatter;
+    private PontuacaoStrategy pontuacaoStrategy;
     
     /** 
      * @param nome 
@@ -17,6 +21,8 @@ public class Cliente {
         validarNome(nome);
         this.nome = nome;
         this.alugueis = new ArrayList<>();
+        this.extratoFormatter = new ExtratoHtmlFormatter(); // Usa HTML por padrão (conforme pergunta)
+        this.pontuacaoStrategy = new PontuacaoPromocional(); // Usa promocional por padrão (conforme pergunta)
     }
     
     /**
@@ -48,29 +54,34 @@ public class Cliente {
      * @return um extrato dos alugueis do cliente
     */
     public String extrato() {
-        StringBuilder resultado = new StringBuilder();
-        
-        resultado.append("Registro de Aluguéis para ").append(nome).append("\n");
-        
-        double valorTotal = 0.0;
-        
-        for (Aluguel aluguel : alugueis) {
-            double valorAluguel = aluguel.calcularValor();
-            
-            resultado.append("\t")
-                    .append(aluguel.getFita().getTitulo())
-                    .append("\t")
-                    .append(String.format("%.2f", valorAluguel))
-                    .append("\n");
-            
-            valorTotal += valorAluguel;
+        return extratoFormatter.formatarExtrato(nome, alugueis, calcularValorTotal());
+    }
+    
+    /**
+     * @param formatter o novo formatador
+     */
+    public void setExtratoFormatter(ExtratoFormatter formatter) {
+        if (formatter != null) {
+            this.extratoFormatter = formatter;
         }
-        
-        resultado.append("Valor total devido: ")
-                .append(String.format("%.2f", valorTotal))
-                .append("\n");
-        
-        return resultado.toString();
+    }
+    
+    /**
+     * @param strategy a nova estratégia de pontuação
+     */
+    public void setPontuacaoStrategy(PontuacaoStrategy strategy) {
+        if (strategy != null) {
+            this.pontuacaoStrategy = strategy;
+        }
+    }
+    
+    /**
+     * @return total de pontos de fidelidade
+     */
+    public int calcularPontosFidelidade() {
+        return alugueis.stream()
+                      .mapToInt(pontuacaoStrategy::calcularPontos)
+                      .sum();
     }
     
     /**
