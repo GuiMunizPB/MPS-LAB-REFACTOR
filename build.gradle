@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.locadora'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+application {
+    mainClass = 'com.locadora.Locadora'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Para testes unitários (se necessário no futuro)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Configuração para execução
+run {
+    standardInput = System.in
+}
+
+// Tarefa para compilar e executar
+task runApp(type: JavaExec) {
+    group = 'application'
+    description = 'Executa a aplicação da locadora'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.locadora.Locadora'
+}
+
+// Configurações de compilação
+compileJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all', '-Xlint:-processing']
+}
+
+// Configuração do JAR
+jar {
+    manifest {
+        attributes(
+            'Main-Class': 'com.locadora.Locadora',
+            'Implementation-Title': 'Sistema de Locadora',
+            'Implementation-Version': version
+        )
+    }
+}
